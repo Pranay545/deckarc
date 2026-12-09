@@ -1,0 +1,321 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #07080b;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #f4f1ea;
+  background-color: #07080b;
+  background-image:
+    radial-gradient(58% 46% at 10% -10%, rgba(245, 158, 11, 0.09), transparent 62%),
+    radial-gradient(44% 38% at 94% -6%, rgba(225, 29, 72, 0.055), transparent 58%),
+    radial-gradient(52% 44% at 54% 110%, rgba(125, 211, 252, 0.035), transparent 64%);
+  background-attachment: fixed;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Fine analog grain, barely there, never over text-heavy surfaces. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+::selection {
+  background: #f59e0b;
+  color: #07080b;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* A hairline that catches the prismatic studio light. */
+.prism-rule {
+  background-image: linear-gradient(
+    90deg,
+    rgba(245, 158, 11, 0.7) 0%,
+    rgba(251, 191, 36, 0.35) 18%,
+    rgba(225, 29, 72, 0.4) 46%,
+    rgba(125, 211, 252, 0.28) 72%,
+    rgba(244, 241, 234, 0) 100%
+  );
+}
+
+/* A worn record: concentric grooves, a little light, crimson centre label. */
+.vinyl-grooves {
+  background-color: #0a0c11;
+  background-image:
+    repeating-radial-gradient(
+      circle at 50% 50%,
+      transparent 0 2px,
+      rgba(244, 241, 234, 0.055) 2px 3px
+    ),
+    conic-gradient(
+      from 210deg at 50% 50%,
+      rgba(245, 158, 11, 0.14),
+      transparent 26%,
+      rgba(225, 29, 72, 0.09) 54%,
+      transparent 78%,
+      rgba(125, 211, 252, 0.08)
+    );
+  box-shadow:
+    inset 0 0 0 1px rgba(244, 241, 234, 0.075),
+    inset 0 14px 30px rgba(0, 0, 0, 0.58);
+}
+
+.vinyl-label {
+  background: #e11d48;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 0 0 1px rgba(7, 8, 11, 0.9);
+}
+
+/* Dark hardware select: no native arrow, inset bevel, amber focus. */
+.hardware-select {
+  background-color: #12161f;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23a1a1aa' stroke-width='1.3' stroke-linecap='square'/%3E%3C/svg%3E");
+  background-position: right 10px center;
+  background-repeat: no-repeat;
+  background-size: 9px 5px;
+  color: #f4f1ea;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.045),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.65);
+}
+
+.hardware-select:hover {
+  background-color: #171b25;
+  border-color: #444b58;
+}
+
+.hardware-select:focus {
+  border-color: #f59e0b;
+}
+
+.hardware-select:focus-visible {
+  border-color: #f59e0b;
+  outline: 1px solid #f59e0b;
+  outline-offset: 1px;
+}
+
+.hardware-select option {
+  background-color: #12161f;
+  color: #f4f1ea;
+}
+
+/* Amber desk fader */
+.arc-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 20px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.arc-range::-webkit-slider-runnable-track {
+  height: 3px;
+  background: #2a303c;
+}
+
+.arc-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 18px;
+  margin-top: -7.5px;
+  border: 1px solid #07080b;
+  background: #f59e0b;
+  border-radius: 1px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: background-color 0.14s ease, transform 0.14s ease;
+}
+
+.arc-range:hover::-webkit-slider-thumb {
+  background: #fbbf24;
+  transform: scale(1.04);
+}
+
+.arc-range::-moz-range-track {
+  height: 3px;
+  background: #2a303c;
+}
+
+.arc-range::-moz-range-thumb {
+  width: 12px;
+  height: 18px;
+  border: 1px solid #07080b;
+  border-radius: 1px;
+  background: #f59e0b;
+}
+
+.arc-range:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+/* Booth scrubber on the hardware bar. */
+.seek-range {
+  height: 24px;
+}
+
+.seek-range::-webkit-slider-runnable-track {
+  height: 4px;
+  background: #2a303c;
+  border-radius: 1px;
+}
+
+.seek-range::-webkit-slider-thumb {
+  width: 13px;
+  height: 21px;
+  margin-top: -8.5px;
+  border: 1px solid #07080b;
+  background: #f59e0b;
+}
+
+.seek-range:hover::-webkit-slider-thumb {
+  background: #fbbf24;
+}
+
+.seek-range::-moz-range-track {
+  height: 4px;
+  background: #2a303c;
+}
+
+.seek-range::-moz-range-thumb {
+  width: 13px;
+  height: 21px;
+  border: 1px solid #07080b;
+  border-radius: 1px;
+  background: #f59e0b;
+}
+
+.seek-range:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+@keyframes platterSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-platter {
+  animation: platterSpin 4s linear infinite;
+}
+
+@keyframes pulseMeter {
+  0%, 100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.meter-bar {
+  transform-origin: bottom;
+  animation: pulseMeter 0.8s ease-in-out infinite;
+}
+
+.meter-bar-2 {
+  animation-delay: 0.16s;
+  animation-duration: 0.65s;
+}
+
+.meter-bar-3 {
+  animation-delay: 0.32s;
+  animation-duration: 0.88s;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slot-enter {
+  animation: fadeSlideIn 0.2s ease-out both;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2a303c transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #2a303c;
+  border: 2px solid #07080b;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #3a4250;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  opacity: 0.3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -1,0 +1,52 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+
+# production
+/build
+
+# testing
+/coverage
+
+# local env files
+.env*
+!.env.example
+
+# macOS / editor
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+.vscode/
+.idea/
+
+# audio binaries and local media (never commit these)
+*.mp3
+*.wav
+*.flac
+*.m4a
+*.ogg
+*.aiff
+*.aif
+*.opus
+*.wma
+*.mp4
+*.mov
+/DJ-Crate/
+/local-audio/
+/audio/
+/tracks/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# typescript
+*.tsbuildinfo
